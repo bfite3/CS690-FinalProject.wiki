@@ -1,8 +1,0 @@
-* [[Home]]
-  * [[Business Requirement]]
-    * [[Use Cases]]
-      * [[UC1: Track real-time spot availability]]
-      * [[UC2: Manage reserved parking subscriptions]]
-      * [[UC3: Calculate and apply parking fees]]
-      * [[UC4: Validate payment before exit]]
-      * [[UC5: Generate end-of-day garage report]]
