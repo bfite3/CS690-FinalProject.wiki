@@ -7,22 +7,37 @@ To build a software application that improves parking garage revenue by reducing
 ## ****Use Cases****
 ### UC1: Track real-time spot availability
   * FR1: The system shall display the status of a parking spot (OPEN, TAKEN, RESERVED) using a text-based grid with each spot having its own unique identifier
+    * [Display parking spot statuses (OPEN, TAKEN, RESERVED) using a text-based grid with unique identifiers](https://github.com/bfite3/CS690-FinalProject/issues/1)
   * FR2: The system shall automatically update the grid once a vehicle enters or exits the parking garage
+    * [Automatically update the grid when a vehicle enters or exits the garage](https://github.com/bfite3/CS690-FinalProject/issues/2)
   * FR3: The system shall print an alert message to the console once the garage has reached full capacity
+    * [Print a full capacity alert message to the console](https://github.com/bfite3/CS690-FinalProject/issues/3)
 ### UC2: Manage reserved parking subscriptions
   * FR4: The system shall store subscriber information in the system including their license plate number, reserved spot number, and reserved ID
+    * [Store subscriber license plate number, reserved spot number, and reserved ID in the system](https://github.com/bfite3/CS690-FinalProject/issues/4)
   * FR5: The system shall print an error message to the console when an attempt is made to check in the wrong vehicle to a reserved spot
+    * [Print an error message when an attempt is made to check in the wrong vehicle to a reserved spot](https://github.com/bfite3/CS690-FinalProject/issues/5)
 ### UC3: Calculate & apply parking fees
   * FR6: The system shall record the entry date & time of each vehicle when checked in via the console, storing the vehicle license plate number and spot ID
+    * [Record entry date, time, license plate number, and spot ID for each vehicle on check-in](https://github.com/bfite3/CS690-FinalProject/issues/6)
   * FR7: The system shall calculate and print the total fee owed based on the elapsed time, by using the stored check-in time, and predefined rate when a vehicle checks out
+    * [Calculate and print total fee owed using stored check-in time and predefined rate on check-out](https://github.com/bfite3/CS690-FinalProject/issues/7)
 ### UC4: Validate payment before exit
   * FR8: The system shall prompt the user to enter a vehicle's license plate number during check-out, then display the spot ID it occupied and payment status
+    * [Prompt for license plate number on check-out and display occupied spot ID and payment status](https://github.com/bfite3/CS690-FinalProject/issues/8)
   * FR9: The system shall process payment, if necessary, during check-out and update the spot status to OPEN upon successful check-out
-  * FR10: The system shall allow a user to search for a license plate number and display its current spot and payment status in the console
+    * [Process payment during check-out and update spot status to OPEN upon success](https://github.com/bfite3/CS690-FinalProject/issues/9)
+  * FR10: The system shall keep the exit arm lowered until the vehicle's payment status has been confirmed as cleared
+    * [Verify payment status is cleared before raising the exit arm, and keep the arm lowered if payment is unresolved](https://github.com/bfite3/CS690-FinalProject/issues/10)
+  * FR11: The system shall allow a user to search for a license plate number and display its current spot and payment status in the console
+    * [Allow user to search a license plate number and display its current spot and payment status](https://github.com/bfite3/CS690-FinalProject/issues/11)
 ### UC5: Generate end-of-day garage report
-  * FR11: The system shall print a formatted summary to the console displaying total vehicles entered, exited, and currently marked as TAKEN or RESERVED
-  * FR12: The system shall calculate and display the total revenue collected for the day, broken down by subscribed and non-subscribed vehicles
-  * FR13: The system shall print a discrepancy list to the console highlighting any spots where payment was unresolved or a RESERVED spot was taken by the incorrect vehicle
+  * FR12: The system shall print a formatted summary to the console displaying total vehicles entered, exited, and currently marked as TAKEN or RESERVED
+    * [Print formatted summary of total vehicles entered, exited, and currently marked as TAKEN or RESERVED](https://github.com/bfite3/CS690-FinalProject/issues/12)
+  * FR13: The system shall calculate and display the total revenue collected for the day, broken down by subscribed and non-subscribed vehicles
+    * [Calculate and display total revenue for the day broken down by subscribed and non-subscribed vehicles](https://github.com/bfite3/CS690-FinalProject/issues/13)
+  * FR14: The system shall print a discrepancy list to the console highlighting any spots where payment was unresolved or a RESERVED spot was taken by the incorrect vehicle
+    * [Print discrepancy list highlighting unresolved payments and RESERVED spots taken by incorrect vehicles](https://github.com/bfite3/CS690-FinalProject/issues/14)
 
 **Non-Functional Requirements**
 1. The system shall manage and handle all invalid inputs, displaying a clear error message and returning the user to the previous menu without crashing or losing any existing session data
