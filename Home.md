@@ -58,5 +58,7 @@ To build a software application that improves parking garage revenue by reducing
   * FR14: The system shall print a discrepancy list to the console highlighting any spots where payment was unresolved or a RESERVED spot was taken by the incorrect vehicle
     * [Print discrepancy list highlighting unresolved payments and RESERVED spots taken by incorrect vehicles](https://github.com/bfite3/CS690-FinalProject/issues/14)
 
+***
+
 **Non-Functional Requirements**
 1. The system shall manage and handle all invalid inputs, displaying a clear error message and returning the user to the previous menu without crashing or losing any existing session data. This ensures that a bad input does not wipe out a full day of parking records.
