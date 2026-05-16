@@ -67,6 +67,8 @@ To build a software application that improves parking garage revenue by reducing
   * The UI will be console-based.
   * You have to use dotnet latest version (10 currently).
 
+### [**PROTOTYPE**](https://github.com/bfite3/CS690-FinalProject/wiki/Prototype)
+
 ### **Prioritization**
   * FR1: The system shall display the status of a parking spot (OPEN, TAKEN, RESERVED) using a text-based grid with each spot having its own unique identifier
     * **HIGH**
