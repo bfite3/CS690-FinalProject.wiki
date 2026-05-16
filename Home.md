@@ -125,4 +125,4 @@ To build a software application that improves parking garage revenue by reducing
 
   * NFR1: The system shall manage and handle all invalid inputs, displaying a clear error message and returning the user to the previous menu without crashing or losing any existing session data. This ensures that a bad input does not wipe out a full day of parking records.
     * **HIGH**
-    * If a single bad input can crash the system can wipe out an entire day's worth of parking records, this directly affects the main business requirement
+    * If a single bad input can crash the system and wipe out an entire day's worth of parking records then there will be revenue loss which directly affects the main business requirement
