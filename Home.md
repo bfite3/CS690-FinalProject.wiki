@@ -63,11 +63,20 @@ To build a software application that improves parking garage revenue by reducing
 ### **Non-Functional Requirements**
 1. The system shall manage and handle all invalid inputs, displaying a clear error message and returning the user to the previous menu without crashing or losing any existing session data. This ensures that a bad input does not wipe out a full day of parking records.
 
+***
+
+
 ### **Constraints**
   * The UI will be console-based.
   * You have to use dotnet latest version (10 currently).
 
+***
+
+
 ### [**PROTOTYPE**](https://github.com/bfite3/CS690-FinalProject/wiki/Prototype)
+
+***
+
 
 ### **Prioritization**
   * FR1: The system shall display the status of a parking spot (OPEN, TAKEN, RESERVED) using a text-based grid with each spot having its own unique identifier
