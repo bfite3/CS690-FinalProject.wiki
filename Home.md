@@ -88,7 +88,7 @@ To build a software application that improves parking garage revenue by reducing
     * The grid will become immediately inaccurate and unreliable without it updating on check-in and check-out
   * FR3: The system shall print an alert message to the console once the garage has reached full capacity
     * **MEDIUM**
-    * While this is a useful alert, the garage can still be operated by reading the grid manually to derive the garage is full
+    * While this is a useful alert, the garage can still be operated by reading the grid manually to derive if the garage is full
   * FR4: The system shall store subscriber information in the system including their license plate number, reserved spot number, and reserved ID
     * **HIGH**
     * Everything in UC2 depends on this to function. All reserved spot logic runs off of this.
