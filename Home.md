@@ -62,6 +62,7 @@ To build a software application that improves parking garage revenue by reducing
 
 ### **Non-Functional Requirements**
 1. The system shall manage and handle all invalid inputs, displaying a clear error message and returning the user to the previous menu without crashing or losing any existing session data. This ensures that a bad input does not wipe out a full day of parking records.
+    * [Handle all invalid inputs with a clear error message and return to previous menu without crashing or losing session data](https://github.com/bfite3/CS690-FinalProject/issues/15)
 
 ***
 
@@ -121,3 +122,7 @@ To build a software application that improves parking garage revenue by reducing
   * FR14: The system shall print a discrepancy list to the console highlighting any spots where payment was unresolved or a RESERVED spot was taken by the incorrect vehicle
     * **LOW**
     * This is handy audit tool, but, if the rest of the system works correctly, will not be necessary
+
+  * NFR1: The system shall manage and handle all invalid inputs, displaying a clear error message and returning the user to the previous menu without crashing or losing any existing session data. This ensures that a bad input does not wipe out a full day of parking records.
+    * **HIGH**
+    * If a single bad input can crash the system can wipe out an entire day's worth of parking records, this directly affects the main business requirement
