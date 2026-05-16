@@ -109,7 +109,7 @@ To build a software application that improves parking garage revenue by reducing
     * Processing payment and updating the spot to OPEN is the final and most critical step of the check-out flow. Without this, spots never free up.
   * FR10: The system shall keep the exit arm lowered until the vehicle's payment status has been confirmed as cleared
     * **HIGH**
-    * This is central to the exit validation process as it is a direct safeguard again revenue loss, once again directly affecting the main business requirement
+    * This is central to the exit validation process as it is a direct safeguard against revenue loss, once again directly affecting the main business requirement
   * FR11: The system shall allow a user to search for a license plate number and display its current spot and payment status in the console
     * **MEDIUM**
     * This is a helpful tool but not required for the core check-in and check-out flow
