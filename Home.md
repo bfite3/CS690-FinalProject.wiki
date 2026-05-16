@@ -39,7 +39,7 @@ To build a software application that improves parking garage revenue by reducing
 ### UC3: Calculate & apply parking fees
   * FR6: The system shall record the entry date & time of each vehicle when checked in via the console, storing the vehicle license plate number and spot ID
     * [Record entry date, time, license plate number, and spot ID for each vehicle on check-in](https://github.com/bfite3/CS690-FinalProject/issues/6)
-  * FR7: The system shall calculate and print the total fee owed based on the elapsed time, by using the stored check-in time, and predefined rate when a vehicle checks out
+  * FR7: The system shall calculate and print the total fee owed based on the elapsed time, using the stored check-in time, and predefined rate when a vehicle checks out
     * [Calculate and print total fee owed using stored check-in time and predefined rate on check-out](https://github.com/bfite3/CS690-FinalProject/issues/7)
 ### UC4: Validate payment before exit
   * FR8: The system shall prompt the user to enter a vehicle's license plate number during check-out, then display the spot ID it occupied and payment status
@@ -98,7 +98,7 @@ To build a software application that improves parking garage revenue by reducing
   * FR6: The system shall record the entry date & time of each vehicle when checked in via the console, storing the vehicle license plate number and spot ID
     * **HIGH**
     * Recording the entry time is pivotal to all fee calculations. Without it, FR2 cannot work.
-  * FR7: The system shall calculate and print the total fee owed based on the elapsed time, by using the stored check-in time, and predefined rate when a vehicle checks out
+  * FR7: The system shall calculate and print the total fee owed based on the elapsed time, using the stored check-in time, and predefined rate when a vehicle checks out
     * **HIGH**
     * The only way to make revenue is by calculating and printing fees, without this there is no way to charge vehicles to exit. This is the #1 priority for the business requirement
   * FR8: The system shall prompt the user to enter a vehicle's license plate number during check-out, then display the spot ID it occupied and payment status
