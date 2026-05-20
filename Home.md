@@ -79,6 +79,18 @@ To build a software application that improves parking garage revenue by reducing
 ***
 
 
+### [**Domain Model**](https://github.com/bfite3/CS690-FinalProject/wiki/Domain-Model)
+
+***
+
+### [**Activity Diagrams**](https://github.com/bfite3/CS690-FinalProject/wiki/Activity-Diagrams)
+
+***
+
+### [**Architecture**](https://github.com/bfite3/CS690-FinalProject/wiki/Architecture)
+
+***
+
 ### **Prioritization**
   * FR1: The system shall display the status of a parking spot (OPEN, TAKEN, RESERVED) using a text-based grid with each spot having its own unique identifier
     * **HIGH**
