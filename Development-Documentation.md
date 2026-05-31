@@ -108,6 +108,7 @@ Central class for all business logic. Manages three dictionaries:
 * `Dictionary<string, Vehicle> Vehicles`
 * `Dictionary<string, Subscriber> Subscribers`
 * Spots are managed via `ParkingGarage.Spots`
+* `InitializeSpotData` — creates default spot data on first run if spot-data.txt is empty
 
 Key methods:
 
@@ -163,3 +164,5 @@ Base class for subscribers. Subclasses: `ActiveSubscriber`, `ExpiredSubscriber`.
 **Subscriber not loading** — check `subscriber-data.txt` for formatting issues, particularly the date format and bracket notation for lists
 
 **Spot not found** — verify the spot ID exists in `spot-data.txt` and matches exactly including capitalisation
+
+**Spot data not loading** — if `spot-data.txt` is empty or missing the application will automatically populate it with 12 default open spots on next run
