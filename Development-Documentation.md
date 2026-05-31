@@ -15,7 +15,7 @@ Clone the repository:
 
 `git clone https://github.com/bfite3/CS690-FinalProject.git`
 
-`cd ParkingGarageManager`
+`cd ParkingGarageManager/ParkingGarageManager`
 
 Build the project:
 
