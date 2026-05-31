@@ -81,6 +81,10 @@ To build a software application that improves parking garage revenue by reducing
 
 ***
 
+### [**Getting Started - Deployment Guide**](https://github.com/bfite3/CS690-FinalProject/wiki/Deployment-Documentation)
+
+***
+
 ### [**Prototype**](https://github.com/bfite3/CS690-FinalProject/wiki/Prototype)
 
 ***
