@@ -18,9 +18,9 @@ A summary at the top shows the total number of open, taken and reserved spots. T
 When prompted, enter the number of the option you want to select:
 1. Check-in
 2. Check-out
-3. Check vehicle status
+3. Check vehicle status (Non-functional at the moment)
 4. Manage subscribers
-5. EOD report
+5. EOD report (Non-functional at the moment)
 Press q to quit
 
 <img width="229" height="193" alt="image" src="https://github.com/user-attachments/assets/c30c35ce-d223-4373-a45a-714b5320d9e4" />
