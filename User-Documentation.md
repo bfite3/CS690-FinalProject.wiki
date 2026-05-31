@@ -21,6 +21,7 @@ When prompted, enter the number of the option you want to select:
 3. Check vehicle status (Non-functional at the moment)
 4. Manage subscribers
 5. EOD report (Non-functional at the moment)
+
 Press q to quit
 
 <img width="229" height="193" alt="image" src="https://github.com/user-attachments/assets/c30c35ce-d223-4373-a45a-714b5320d9e4" />
@@ -46,13 +47,14 @@ Press q to quit
 
 * Enter to go back to the main menu
 
-<img width="446" height="77" alt="image" src="https://github.com/user-attachments/assets/aafbd7ec-8b21-44d1-834b-be3bb07419e4" />
+<img width="446" height="77" alt="image" src="https://github.com/user-attachments/assets/aafbd7ec-8b21-44d1-834b-be3bb07419e4" /> \
 
-<img width="613" height="110" alt="image" src="https://github.com/user-attachments/assets/ba7a39a2-d327-4dff-95f1-ad69c5cd89e1" />
+<img width="613" height="110" alt="image" src="https://github.com/user-attachments/assets/ba7a39a2-d327-4dff-95f1-ad69c5cd89e1" /> \
 
-<img width="574" height="84" alt="image" src="https://github.com/user-attachments/assets/bd62951e-5731-41d9-9ac9-3713d6417f1c" />
+<img width="574" height="84" alt="image" src="https://github.com/user-attachments/assets/bd62951e-5731-41d9-9ac9-3713d6417f1c" /> \
 
 <img width="465" height="61" alt="image" src="https://github.com/user-attachments/assets/81dd3239-8e97-4286-a3c4-98106d19dfa6" />
+
 
 ### Common issues:
 
@@ -127,8 +129,6 @@ Select 4 from the main menu to access subscriber management:
 1. Enter at any point to go back without saving
 
 **Note**: A subscriber may have multiple license plate numbers and multiple spot IDs associated with their account.
-
-**Note**: Expired subscribers cannot have spot IDs edited through this menu. Their spot IDs must be assigned after reactivating their account.
 
 ## Re-activating a Subscriber
 Use this option to restore a previously expired subscriber's account.
