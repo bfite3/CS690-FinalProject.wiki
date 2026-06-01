@@ -129,9 +129,10 @@ Base class for subscribers. Subclasses: `ActiveSubscriber`, `ExpiredSubscriber`.
 ## Adding a New Feature
 
 1. Fork and clone the repository
+
 2. Create a new branch:
 
-`git checkout -b feature/your-feature-name`
+    `git checkout -b feature/your-feature-name`
 
 3. Make your changes following the existing patterns:
 
@@ -142,16 +143,17 @@ Base class for subscribers. Subclasses: `ActiveSubscriber`, `ExpiredSubscriber`.
 
 4. Build and test your changes:
 
-`dotnet build`
-`dotnet run`
+    `dotnet build`
+
+    `dotnet run`
 
 5. Commit and push your changes:
 
-`git add .`
+    `git add .`
 
-`git commit -m "Add your feature description"`
+    `git commit -m "Add your feature description"`
 
-`git push origin feature/your-feature-name`
+    `git push origin feature/your-feature-name`
 
 
 6. Open a pull request
