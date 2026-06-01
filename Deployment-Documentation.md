@@ -30,7 +30,7 @@ Run from Source
 
 ## Data Files
 
-The application requires three data files to be present in the same directory as the executable:
+The application requires three data files to be present in the data directory in the same directory as the executable:
 
 `spot-data.txt        — Stores the current state of all parking spots`
 
@@ -107,6 +107,6 @@ backups/
 ## Common Issues
 
 * **Application won't start** — verify that .NET Runtime 8.0 or later is installed by running `dotnet --version` in the terminal
-* **Data not loading** — ensure the data files are in the same directory as the executable and are correctly formatted. Refer to the Development Guide for file format details
+* **Data not loading** — ensure the data files are in the data directory and are correctly formatted. Refer to the Development Guide for file format details
 * **Permission errors** — ensure the user running the application has read and write access to the directory containing the data files
 * **Executable not found on macOS/Linux** — run chmod +x ParkingGarageManager to make the file executable before running it
