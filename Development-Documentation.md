@@ -108,7 +108,7 @@ Central class for all business logic. Manages three dictionaries:
 * `Dictionary<string, Vehicle> Vehicles`
 * `Dictionary<string, Subscriber> Subscribers`
 * Spots are managed via `ParkingGarage.Spots`
-* `InitializeSpotData` — creates default spot data on first run if spot-data.txt is empty
+* `InitializeSpotData` — creates default spot data on first run if `spot-data.txt` is empty
 
 Key methods:
 
