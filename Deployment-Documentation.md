@@ -38,7 +38,7 @@ The application requires three data files to be present in the data directory in
 
 `subscriber-data.txt  — Stores subscriber account records`
 
-If these files do not exist the application will create them automatically on first run. There are already testing data files in the Data directory to test the application. Delete these if you want the application to start with no data in the system.
+If these files do not exist the application will create them automatically on first run. There are already testing data files in the Data directory to test the application. Delete these if you want the application to start fresh with no data in the system.
 
 `spot-data.txt` will be populated with the following 12 default open spots if empty:
 
