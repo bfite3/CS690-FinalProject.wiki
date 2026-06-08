@@ -38,6 +38,10 @@ The application requires three data files to be present in the data directory in
 
 `subscriber-data.txt  — Stores subscriber account records`
 
+`visit-data.txt       — Stores visit data`
+
+`payment-data.txt     — Stores payment data`
+
 If these files do not exist the application will create them automatically on first run, but a Data directory is required. There are already testing data files in the Data directory to test the application. Delete these if you want the application to start fresh with no data in the system.
 
 `spot-data.txt` will be populated with the following 12 default open spots if empty:
@@ -66,7 +70,7 @@ D02,O,null
 
 D03,O,null
 
-`vehicle-data.txt` and `subscriber-data.txt` can be left empty on first run.
+All other files can be left empty on first run.
 
 If deploying with existing data, copy the data files into the same directory as the executable before running.
 
@@ -88,7 +92,7 @@ If an issue occurs after deployment:
 
 Since all data is stored in plain text files, backing up is straightforward:
 
-* Copy `spot-data.txt`, `vehicle-data.txt` and `subscriber-data.txt` to a backup location regularly
+* Copy `spot-data.txt`, `vehicle-data.txt`, `subscriber-data.txt`, `visit-data.txt`, `payment-data.txt` to a backup location regularly
 * Always back up data files before deploying a new version
 * Consider keeping dated copies of data files for easy rollback:
 
@@ -98,10 +102,14 @@ backups/
 │   ├── spot-data.txt
 │   ├── vehicle-data.txt
 │   └── subscriber-data.txt
+│   └── visit-data.txt
+│   └── payment-data.txt
 └── 2026-02-01/
     ├── spot-data.txt
     ├── vehicle-data.txt
     └── subscriber-data.txt
+    └── visit-data.txt
+    └── payment-data.txt
 ```
 
 ## Common Issues
