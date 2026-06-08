@@ -28,33 +28,46 @@ Run the project:
 ## Project Structure
 
 ```
-ParkingGarageManager/
+CS690-FinalProject/
 │
-├── Core.cs                  — Core business logic and data management
-├── ConsoleUI.cs             — Console interface and user interaction
-├── ParkingGarage.cs         — Parking garage and spot management
+├── ParkingGarageManager/
+│   ├── Core.cs                  — Core business logic and data management
+│   ├── ConsoleUI.cs             — Console interface and user interaction
+│   ├── ParkingGarage.cs         — Parking garage and spot management
+│   ├── Vehicle.cs               — Vehicle data and visit history
+│   ├── Visit.cs                 — Visit tracking and fee calculation
+│   ├── PaymentResult.cs         — Payment operation result wrapper
+│   │
+│   ├── Spots/
+│   │   ├── Spot.cs              — Abstract base class for parking spots
+│   │   ├── OpenSpot.cs          — Available parking spot
+│   │   ├── TakenSpot.cs         — Occupied parking spot
+│   │   └── ReservedSpot.cs      — Subscriber reserved parking spot
+│   │
+│   ├── Subscribers/
+│   │   ├── Subscriber.cs        — Abstract base class for subscribers
+│   │   ├── ActiveSubscriber.cs  — Active subscriber account
+│   │   └── ExpiredSubscriber.cs — Expired subscriber account
+│   │
+│   ├── Payments/
+│   │   ├── Payment.cs           — Abstract base class for payments
+│   │   ├── PendingPayment.cs    — Unpaid payment awaiting collection
+│   │   └── CompletedPayment.cs  — Successfully processed payment
+│   │
+│   ├── Files/
+│   │   ├── FileManager.cs       — File read and write management
+│   │   ├── FileReader.cs        — File reading
+│   │   └── FileSaver.cs         — File saving
+│   │
+│   └── Data/
+│       ├── spot-data.txt        — Parking spot state
+│       ├── vehicle-data.txt     — Vehicle records
+│       ├── visit-data.txt       — Visit records
+│       ├── payment-data.txt     — Payment records
+│       └── subscriber-data.txt  — Subscriber records
 │
-├── Spots/
-│   ├── Spot.cs              — Abstract base class for parking spots
-│   ├── OpenSpot.cs          — Available parking spot
-│   ├── TakenSpot.cs         — Occupied parking spot
-│   └── ReservedSpot.cs      — Subscriber reserved parking spot
-│
-├── Subscribers/
-│   ├── Subscriber.cs        — Abstract base class for subscribers
-│   ├── ActiveSubscriber.cs  — Active subscriber account
-│   └── ExpiredSubscriber.cs — Expired subscriber account
-│
-├── Vehicle.cs               — Vehicle data
-│
-├── FileManager.cs           — File read and write management
-├── FileReader.cs            — File reading
-├── FileSaver.cs             — File saving
-│
-└── Data/
-    ├── spot-data.txt        — Parking spot state
-    ├── vehicle-data.txt     — Vehicle records
-    └── subscriber-data.txt  — Subscriber records
+└── ParkingGarageManager.Tests/
+    └── ParkingGarageTests.cs    — xUnit tests
 ```
 
 ## Architecture
@@ -73,6 +86,22 @@ Data flows in one direction — `ConsoleUI` calls `Core`, `Core` manages the dat
 ## Data Files
 Data is stored in plain text files and loaded on startup and saved on shutdown.
 
+The load order is important:
+
+`LoadPayments` — loads payments into a temporary dictionary
+
+`LoadVisits` — loads visits and adds associated payment data
+
+`InitializeSpotData` — creates default spots if file is empty
+
+`LoadVehicles` — loads vehicles and adds associated visit data
+
+`LoadSpots` — loads spot statuses
+
+`LoadSubscribers` — loads subscriber accounts
+
+***
+
 **spot-data.txt**
 
 `A01,O,null`
@@ -90,6 +119,22 @@ Fields: `SpotID, Status (O/T/R), Detail (null / license plate / subscriber ID)`
 `NJ-X114`
 
 Fields: `LicensePlateNumber`
+
+**visit-data.txt**
+
+`1,2026-01-01 09:00:00,2026-01-01 11:00:00,2,5.00,1`
+
+`2,2026-01-01 14:00:00,null,null,5.00,null`
+
+Fields: `VisitID, EntryTime, LeaveTime (null if still parked), TotalHours, HourlyRate(null if not checked-out yet), PaymentID (null if no payment)`
+
+**payment-data.txt**
+
+`1,2026-01-01 11:00:00,2026-01-01 11:05:00,10.00,10.00,Completed`
+
+`2,2026-01-01 14:00:00,null,5.00,0.00,Pending`
+
+Fields: `PaymentID, ChargedDate, PaidDate (null if pending), AmountOwed, AmountPaid, Status`
 
 **subscriber-data.txt**
 
@@ -114,17 +159,68 @@ Key methods:
 
 * `CheckInSpot` — validates and checks a vehicle into a spot
 * `CheckOutSpot` — checks a vehicle out and restores spot status
+* `ProcessVisit` — ends active visits and creates payments
+* `ProcessPayment` — processes a payment and converts it to a `CompletedPayment`
+* `RefundPayments` — refunds all pending payments if checkout is cancelled
+* `RestoreSpot` — sets a spot back to open or reserved after checkout
+* `CreateVisit` — creates a new visit on check-in
 * `AddSubscriber` / `UpdateSubscriber` — manages subscriber accounts
 * `ExpireSubscriber` / `ReactivateSubscriber` — manages subscriber status
-* `SaveVehicles` / `SaveSpots` / `SaveSubscribers` — persists data to file
+* `SaveVehicles` / `SaveSpots` / `SaveVisits` / `SavePayments` / `SaveSubscribers` — persists data to file
 
 `Spot` (abstract)
 
 Base class for parking spots. Subclasses: `OpenSpot`, `TakenSpot`, `ReservedSpot`. Each implements `StatusChar` and `Status` properties and a `ToFileString` method for serialization.
 
+***
+
 `Subscriber` (abstract)
 
 Base class for subscribers. Subclasses: `ActiveSubscriber`, `ExpiredSubscriber`. `ActiveSubscriber` holds `SpotIDs` while `ExpiredSubscriber` holds a `SubscribeEndDate`.
+
+***
+
+`Payment` (abstract)
+Base class for payments. Subclasses: `PendingPayment`, `CompletedPayment`.
+
+* `PendingPayment` — holds `AmountOwed` and `AmountPaid`, exposes `ProcessPayment` and `Refund` methods
+
+* `CompletedPayment` — holds `PaidDate` and the final amounts
+
+***
+
+`Visit`
+
+Tracks a single parking session. Holds `EntryTime`, `LeaveTime`, `Rate` and an associated `Payment`. The `EndVisit` method sets the leave time, calculates the fee and creates a `PendingPayment` for non-subscribers or a `CompletedPayment` for subscribers.
+
+***
+
+`PaymentResult`
+
+A simple wrapper returned by `PendingPayment.ProcessPayment` containing `IsSuccess`, `Message` and `ChangeDue`.
+
+## Fee Calculation
+Fees are calculated in `Visit.EndVisit`:
+
+* Rate is set at **$5.00 per hour** via `Core.HourlyRate`
+* Time is calculated in seconds then converted to hours
+* Hours are rounded up to the nearest whole hour using `Math.Ceiling`
+* A minimum of one hour is always charged
+* Subscribers are not charged — a `CompletedPayment` with **$0.00** is created automatically
+
+## Testing
+
+Tests are located in `ParkingGarageManager.Tests` and use xUnit. The `Core` class accepts a `skipLoad` parameter in its constructor to bypass file I/O during testing.
+
+`cd ParkingGarageManager.Tests`
+
+`dotnet test`
+
+Test coverage includes:
+
+* Spot status changes on check-in and check-out
+* Subscriber creation and validation
+* Fee calculation for standard stays, partial hours and subscriber stays
 
 ## Adding a New Feature
 
