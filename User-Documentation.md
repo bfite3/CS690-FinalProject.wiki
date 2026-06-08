@@ -1,7 +1,7 @@
 # Parking Garage Manager — User Guide
 
 ## Getting Started
-The Parking Garage Manager is a console-based application for managing parking spot check-ins, check-outs, and subscriber accounts. When launched, the main screen displays the current status of all parking spots followed by the main menu.
+The Parking Garage Manager is a console-based application for managing parking spot check-ins, check-outs, and subscriber account management. When launched, the main screen displays the current status of all parking spots followed by the main menu.
 
 ## Main Screen
 The main screen displays the parking garage status including all spots and their current status:
@@ -71,14 +71,50 @@ Press q to quit
 
 1. Select 2 from the main menu
 1. Enter the vehicle's license plate number
-1. The system will check the vehicle out and free up the spot
-1. If the spot belonged to an active subscriber it will automatically return to reserved status
 
-<img width="536" height="84" alt="image" src="https://github.com/user-attachments/assets/0f9862c0-8a1d-4242-9909-fc8427b0a949" />
+**If the vehicle belongs to an active subscriber:**
+
+* The spot is automatically restored to reserved status
+
+* No payment is required
+
+* The gate is raised
+
+**If the vehicle is not a subscriber:**
+
+* The system calculates the parking fee based on time parked
+
+* Fees are charged at $**5.00 per hour**, rounded up to the nearest hour
+
+* The payment screen will display:
+
+    * Entry time
+    * Leave time
+    * Total hours parked
+    * Amount owed
+    * Amount paid
+    * Remaining balance
+
+
+* Enter the amount received from the customer and press enter
+
+* If the customer pays more than the amount owed, the change due will be displayed
+
+* If payment is cancelled by pressing enter, all amounts are refunded and the vehicle remains checked in
+
+* Once payment is complete the gate is raised
+
+<img width="536" height="84" alt="image" src="https://github.com/user-attachments/assets/0f9862c0-8a1d-4242-9909-fc8427b0a949" /> \
+
+<img width="598" height="208" alt="image" src="https://github.com/user-attachments/assets/916e2aa4-25f5-4407-b518-a65872cf2831" /> \
+
+<img width="257" height="122" alt="image" src="https://github.com/user-attachments/assets/395cc900-829f-4949-8ab6-0a510f051a89" />
 
 ### Common issues:
 
 "No spot found for license plate" — the license plate is not currently checked in. Verify the plate number and try again
+
+"Payment cancelled" — the customer did not complete payment. All amounts have been refunded and the vehicle remains checked in
 
 
 ## Manage Subscribers
