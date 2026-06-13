@@ -58,13 +58,13 @@ Press q to quit
 
 ### Common issues:
 
-"That vehicle is already checked in" — the license plate is already assigned to a spot. Verify the plate number and try again
+"_That vehicle is already checked in_" — the license plate is already assigned to a spot. Verify the plate number and try again
 
-"The garage is full" — no open spots are available. Ask the driver to come back later
+"_The garage is full_" — no open spots are available. Ask the driver to come back later
 
-"Spot is already taken" — the requested spot is occupied. Ask the driver to choose another spot
+"_Spot is already taken_" — the requested spot is occupied. Ask the driver to choose another spot
 
-"Spot is reserved" — the requested spot belongs to a subscriber and cannot be assigned to a non-subscriber
+"_Spot is reserved_" — the requested spot belongs to a subscriber and cannot be assigned to a non-subscriber
 
 
 ## Check-Out
@@ -112,10 +112,27 @@ Press q to quit
 
 ### Common issues:
 
-"No spot found for license plate" — the license plate is not currently checked in. Verify the plate number and try again
+"_No spot found for license plate_" — the license plate is not currently checked in. Verify the plate number and try again
 
-"Payment cancelled" — the customer did not complete payment. All amounts have been refunded and the vehicle remains checked in
+"_Payment cancelled_" — the customer did not complete payment. All amounts have been refunded and the vehicle remains checked in
 
+
+## Check Vehicle Status
+1. Select 3 from the main menu
+1. Enter the vehicle's license plate number
+1. The system will display:
+
+    * Whether the vehicle is currently parked and which spot
+    * Current entry time if parked or last entry time if not
+    * Last exit time if applicable
+    * Any pending payments and the amount owed
+    * Whether the vehicle belongs to a subscriber and their name
+
+<img width="391" height="282" alt="image" src="https://github.com/user-attachments/assets/2ca2ff22-fa01-40c5-ac1c-257649010bc0" />
+
+### Common issues:
+
+"_No vehicle found for license plate_" — the license plate has not been seen in the system. Verify the plate number and try again
 
 ## Manage Subscribers
 Select 4 from the main menu to access subscriber management:
@@ -148,11 +165,11 @@ Select 4 from the main menu to access subscriber management:
 
 ### Common issues:
 
-"A field is empty" — all fields must have a value before saving
+"_A field is empty_" — all fields must have a value before saving
 
-"A subscriber with that driver's license number already exists" — the driver's license number is already registered. Verify and try again
+"_A subscriber with that driver_'s license number already exists" — the driver's license number is already registered. Verify and try again
 
-"A subscriber with an entered license plate already exists" — the license plate is already associated with another subscriber
+"_A subscriber with an entered license plate already exists_" — the license plate is already associated with another subscriber
 
 
 ## Editing a Subscriber
@@ -181,9 +198,9 @@ Use this option to restore a previously expired subscriber's account.
 
 ### Common issues:
 
-"That driver's license number is not in the system" — the driver's license number was not found. Use Add New Subscriber to add them instead
+"_That driver's license number is not in the system_" — the driver's license number was not found. Use Add New Subscriber to add them instead
 
-"Already an active subscriber" — the subscriber's account is already active and does not need reactivation
+"_Already an active subscriber_" — the subscriber's account is already active and does not need reactivation
 
 ## Expiring a Subscriber
 Use this option to expire an active subscriber's account.
@@ -198,10 +215,38 @@ Use this option to expire an active subscriber's account.
 
 ### Common issues:
 
-"That driver's license number is not a subscriber" — the driver's license number was not found. Verify and try again
+"_That driver's license number is not a subscriber_" — the driver's license number was not found. Verify and try again
 
-"Already an expired subscriber" — the subscriber's account has already been expired
+"_Already an expired subscriber_" — the subscriber's account has already been expired
 
+
+## EOD Report
+
+Select 5 from the main menu to view the end of day report. The report displays:
+
+### Vehicle Summary
+
+* Total vehicles entered and exited for the day
+* Subscribers entered and exited
+* Non-subscribers entered and exited
+
+### Spot Summary
+
+* Current count of open, taken and reserved spots
+
+### Revenue Summary
+
+* Revenue collected from subscribers
+* Revenue collected from non-subscribers
+* Total revenue for the day
+
+### Discrepancies
+
+* Any completed visits with unresolved pending payments
+* Any reserved spots used by a vehicle not subscribed to that spot
+* Any visits with no associated vehicle record
+
+<img width="1174" height="693" alt="image" src="https://github.com/user-attachments/assets/bce9a20e-7062-4432-8fea-44a0a3e837f1" />
 
 ## Quitting the Application
 Enter q from the main menu to quit. The system will automatically save all data before closing.
