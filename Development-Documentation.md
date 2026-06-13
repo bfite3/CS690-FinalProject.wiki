@@ -31,57 +31,85 @@ Run the project:
 CS690-FinalProject/
 │
 ├── ParkingGarageManager/
-│   ├── Core.cs                  — Core business logic and data management
-│   ├── ConsoleUI.cs             — Console interface and user interaction
-│   ├── ParkingGarage.cs         — Parking garage and spot management
-│   ├── Vehicle.cs               — Vehicle data and visit history
-│   ├── Visit.cs                 — Visit tracking and fee calculation
-│   ├── PaymentResult.cs         — Payment operation result wrapper
+│   │
+│   ├── CoreManager/
+│   │   ├── CheckInManager.cs     — Check-in logic and visit creation
+│   │   ├── CheckOutManager.cs    — Check-out logic and visit processing
+│   │   ├── DataLoader.cs         — Loads all data from files on startup
+│   │   ├── DataSaver.cs          — Saves all data to files on shutdown
+│   │   ├── PaymentManager.cs     — Payment processing and refunds
+│   │   ├── SpotManager.cs        — Spot state management
+│   │   ├── SubscriberManager.cs  — Subscriber account management
+│   │   └── VehicleManager.cs     — Vehicle and spot lookup
+│   │
+│   ├── ConsoleUIManager/
+│   │   ├── CheckInUI.cs          — Check-in user interface
+│   │   ├── CheckOutUI.cs         — Check-out and payment user interface
+│   │   ├── SubscriberUI.cs       — Subscriber management user interface
+│   │   └── VehicleStatusUI.cs    — Vehicle status user interface
 │   │
 │   ├── Spots/
-│   │   ├── Spot.cs              — Abstract base class for parking spots
-│   │   ├── OpenSpot.cs          — Available parking spot
-│   │   ├── TakenSpot.cs         — Occupied parking spot
-│   │   └── ReservedSpot.cs      — Subscriber reserved parking spot
+│   │   ├── Spot.cs               — Abstract base class for parking spots
+│   │   ├── OpenSpot.cs           — Available parking spot
+│   │   ├── TakenSpot.cs          — Occupied parking spot
+│   │   └── ReservedSpot.cs       — Subscriber reserved parking spot
 │   │
 │   ├── Subscribers/
-│   │   ├── Subscriber.cs        — Abstract base class for subscribers
-│   │   ├── ActiveSubscriber.cs  — Active subscriber account
-│   │   └── ExpiredSubscriber.cs — Expired subscriber account
+│   │   ├── Subscriber.cs         — Abstract base class for subscribers
+│   │   ├── ActiveSubscriber.cs   — Active subscriber account
+│   │   └── ExpiredSubscriber.cs  — Expired subscriber account
 │   │
-│   ├── Payments/
-│   │   ├── Payment.cs           — Abstract base class for payments
-│   │   ├── PendingPayment.cs    — Unpaid payment awaiting collection
-│   │   └── CompletedPayment.cs  — Successfully processed payment
+│   ├── Payment/
+│   │   ├── Payment.cs            — Abstract base class for payments
+│   │   ├── PendingPayment.cs     — Unpaid payment awaiting collection
+│   │   └── CompletedPayment.cs   — Successfully processed payment
 │   │
-│   ├── Files/
-│   │   ├── FileManager.cs       — File read and write management
-│   │   ├── FileReader.cs        — File reading
-│   │   └── FileSaver.cs         — File saving
+│   ├── Data/
+│   │   ├── spot-data.txt         — Parking spot state
+│   │   ├── vehicle-data.txt      — Vehicle records and visit history
+│   │   ├── visit-data.txt        — Visit records
+│   │   ├── payment-data.txt      — Payment records
+│   │   └── subscriber-data.txt   — Subscriber records
 │   │
-│   └── Data/
-│       ├── spot-data.txt        — Parking spot state
-│       ├── vehicle-data.txt     — Vehicle records
-│       ├── visit-data.txt       — Visit records
-│       ├── payment-data.txt     — Payment records
-│       └── subscriber-data.txt  — Subscriber records
+│   ├── Core.cs                   — Coordinator holding shared state and managers
+│   ├── ConsoleUI.cs              — Main UI coordinator and display
+│   ├── ParkingGarage.cs          — Parking garage and spot dictionary
+│   ├── Vehicle.cs                — Vehicle data and visit history
+│   ├── Visit.cs                  — Visit tracking and fee calculation
+│   ├── PaymentResult.cs          — Payment operation result wrapper
+│   ├── ReportManager.cs          — EOD report generation
+│   ├── FileManager.cs            — File read and write coordination
+│   ├── FileReader.cs             — File reading
+│   └── FileSaver.cs              — File saving
 │
 └── ParkingGarageManager.Tests/
-    └── ParkingGarageTests.cs    — xUnit tests
+    └── ParkingGarageTests.cs     — xUnit tests
 ```
 
 ## Architecture
-The application follows a layered architecture:
+The application follows a layered architecture with clear separation of responsibilities:
 
-**ConsoleUI** — Handles all user interaction and display. Calls `Core` methods and catches exceptions to display error messages
+`ConsoleUI` — main UI coordinator. Runs the main loop, routes menu selections to UI manager classes and handles the save on exit.
 
-**Core** — Contains all business logic. Manages the in-memory state of vehicles, spots and subscribers, and coordinates between them
+**UI Manager Classes** (`CheckInUI`, `CheckOutUI`, `SubscriberUI`, `VehicleStatusUI`) — handle all console input and output for their respective features. Call `Core` managers directly and catch exceptions to display error messages.
 
-**ParkingGarage** — Owns the dictionary of parking spots and exposes methods for managing them
+`Core` — holds shared state (`Vehicles`, `Subscribers`, `ParkingGarage`) and initializes all business logic manager classes. Acts as a coordinator so managers can access each other through it.
 
-**FileManager** — Handles reading and writing data to text files on startup and shutdown
+**Business Logic Manager Classes** (`CheckInManager`, `CheckOutManager`, `SubscriberManager`, `VehicleManager`, `SpotManager`, `PaymentManager`) — contain all business logic. Never write to the console. Throw exceptions when something goes wrong.
 
-Data flows in one direction — `ConsoleUI` calls `Core`, `Core` manages the data layer. `ConsoleUI` never directly modifies data.
+`DataLoader` / `DataSaver` — handle all file I/O on startup and shutdown respectively. Load data in the correct order and add objects with their related data.
+
+`ReportManager` — generates the EOD report by querying `Core` data directly.
+
+The call flow is:
+
+```
+ConsoleUI
+  → UI Manager (e.g. CheckInUI)
+    → Core.ManagerClass (e.g. Core.CheckInManager)
+      → Business logic executes
+        → Exceptions bubble back up to UI Manager for display
+```
 
 ## Data Files
 Data is stored in plain text files and loaded on startup and saved on shutdown.
@@ -148,25 +176,45 @@ Fields: `ID, StartDate, EndDate, IsSubscribed (1/0), SpotIDs, LicensePlateNumber
 
 `Core`
 
-Central class for all business logic. Manages three dictionaries:
+Coordinator class holding shared state and all manager instances. Initializes managers before `DataLoader` runs so managers are available during loading.
 
-* `Dictionary<string, Vehicle> Vehicles`
-* `Dictionary<string, Subscriber> Subscribers`
-* Spots are managed via `ParkingGarage.Spots`
-* `InitializeSpotData` — creates default spot data on first run if `spot-data.txt` is empty
+***
 
-Key methods:
+`CheckInManager`
 
-* `CheckInSpot` — validates and checks a vehicle into a spot
-* `CheckOutSpot` — checks a vehicle out and restores spot status
-* `ProcessVisit` — ends active visits and creates payments
-* `ProcessPayment` — processes a payment and converts it to a `CompletedPayment`
-* `RefundPayments` — refunds all pending payments if checkout is cancelled
-* `RestoreSpot` — sets a spot back to open or reserved after checkout
-* `CreateVisit` — creates a new visit on check-in
-* `AddSubscriber` / `UpdateSubscriber` — manages subscriber accounts
-* `ExpireSubscriber` / `ReactivateSubscriber` — manages subscriber status
-* `SaveVehicles` / `SaveSpots` / `SaveVisits` / `SavePayments` / `SaveSubscribers` — persists data to file
+Handles spot validation, vehicle creation, visit creation and spot status update on check-in. Key methods: `CheckInSpot`, `FirstOpenSpotCheckIn`, `CreateVisit`, `VehicleAlreadyCheckedIn`.
+
+***
+
+`CheckOutManager`
+
+Handles visit processing and payment creation on check-out. Returns pending payments and visits to the UI for payment collection. Key methods: `CheckOutSpot`, `ProcessVisit`.
+
+***
+
+`PaymentManager`
+
+Handles payment processing and refunds. Converts `PendingPayment` to `CompletedPayment` on successful payment. Key methods: `ProcessPayment`, `RefundPayments`.
+
+***
+
+`SpotManager`
+Manages spot state transitions. Key methods: `SetSpotOpen`, `SetSpotReserved`, `SetSpotTaken`, `RestoreSpot`, `IsGarageFull`, `FirstOpenSpotID`.
+
+***
+
+
+`SubscriberManager`
+
+Manages subscriber accounts including adding, updating, expiring and reactivating. Key methods: `AddSubscriber`, `UpdateSubscriber`, `ExpireSubscriber`, `ReactivateSubscriber`, `FindSubscriber`.
+
+***
+
+`VehicleManager`
+
+Handles vehicle lookup and spot association. Key methods: `AddVehicle`, `FindVehicle`, `FindSpotByVehicle`.
+
+***
 
 `Spot` (abstract)
 
@@ -198,6 +246,14 @@ Tracks a single parking session. Holds `EntryTime`, `LeaveTime`, `Rate` and an a
 `PaymentResult`
 
 A simple wrapper returned by `PendingPayment.ProcessPayment` containing `IsSuccess`, `Message` and `ChangeDue`.
+
+***
+
+`ReportManager`
+
+Generates the EOD report by querying vehicle visits, spot statuses and subscriber data. Identifies discrepancies including unresolved payments and reserved spot mismatches.
+
+***
 
 ## Fee Calculation
 Fees are calculated in `Visit.EndVisit`:
