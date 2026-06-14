@@ -32,7 +32,7 @@ To build a software application that improves parking garage revenue by reducing
   * FR3: The system shall print an alert message to the console once the garage has reached full capacity
     * [Print a full capacity alert message to the console](https://github.com/bfite3/CS690-FinalProject/issues/3)
 ### UC2: Manage reserved parking subscriptions
-  * FR4: The system shall store subscriber information in the system including their license plate number, reserved spot number, and reserved ID
+  * FR4: The system shall store subscriber information in the system including their license plate number, drivers license, and reserved spot number
     * [Store subscriber license plate number, reserved spot number, and reserved ID in the system](https://github.com/bfite3/CS690-FinalProject/issues/4)
   * FR5: The system shall print an error message to the console when an attempt is made to check in the wrong vehicle to a reserved spot
     * [Print an error message when an attempt is made to check in the wrong vehicle to a reserved spot](https://github.com/bfite3/CS690-FinalProject/issues/5)
@@ -52,7 +52,7 @@ To build a software application that improves parking garage revenue by reducing
     * [Allow user to search a license plate number and display its current spot and payment status](https://github.com/bfite3/CS690-FinalProject/issues/11)
 ### UC5: Generate end-of-day garage report
   * FR12: The system shall print a formatted summary to the console displaying total vehicles entered, exited, and currently marked as TAKEN or RESERVED
-    * [Print formatted summary of total vehicles entered, exited, and currently marked as TAKEN or RESERVED](https://github.com/bfite3/CS690-FinalProject/issues/12)
+    * [Print formatted summary of total vehicles entered, exited, and currently marked as OPEN, TAKEN or RESERVED](https://github.com/bfite3/CS690-FinalProject/issues/12)
   * FR13: The system shall calculate and display the total revenue collected for the day, broken down by subscribed and non-subscribed vehicles
     * [Calculate and display total revenue for the day broken down by subscribed and non-subscribed vehicles](https://github.com/bfite3/CS690-FinalProject/issues/13)
   * FR14: The system shall print a discrepancy list to the console highlighting any spots where payment was unresolved or a RESERVED spot was taken by the incorrect vehicle
