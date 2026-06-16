@@ -42,7 +42,7 @@ To build a software application that improves parking garage revenue by reducing
   * FR7: The system shall calculate and print the total fee owed based on the elapsed time, using the stored check-in time, and predefined rate when a vehicle checks out
     * [Calculate and print total fee owed using stored check-in time and predefined rate on check-out](https://github.com/bfite3/CS690-FinalProject/issues/7)
 ### UC4: Validate payment before exit
-  * FR8: The system shall prompt the user to enter a vehicle's license plate number during check-out, then display the spot ID it occupied and payment status
+  * FR8: The system shall prompt the user to enter a vehicle's license plate number during check-out, then display payment status
     * [Prompt for license plate number on check-out and display occupied spot ID and payment status](https://github.com/bfite3/CS690-FinalProject/issues/8)
   * FR9: The system shall process payment, if necessary, during check-out and update the spot status to OPEN upon successful check-out
     * [Process payment during check-out and update spot status to OPEN upon success](https://github.com/bfite3/CS690-FinalProject/issues/9)
