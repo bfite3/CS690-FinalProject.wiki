@@ -22,7 +22,7 @@ Run from Source
 
     `git clone https://github.com/bfite3/CS690-FinalProject.git`
 
-    `cd ParkingGarageManager/ParkingGarageManager`
+    `cd CS690-FinalProject/ParkingGarageManager/ParkingGarageManager`
 
 3. Run the application:
 
